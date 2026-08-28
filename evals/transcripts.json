@@ -1,0 +1,48 @@
+[
+  {
+    "id": "eval-01-clear-owners",
+    "notes": "Attendees: Hina, Omar, Kashif\n\nHina: We need the new pricing page live before the campaign starts.\nOmar: I'll get the pricing page built, should be done by Thursday.\nKashif: I'll write the copy for it, no strict deadline but I'll aim for Wednesday so Omar has time.\nHina: Great, and we've decided to keep the old pricing page as a fallback redirect for now.",
+    "expected": {
+      "ownersMentioned": ["Omar", "Kashif"],
+      "minActionItems": 2,
+      "decisionKeywords": ["fallback", "redirect", "old pricing page"]
+    }
+  },
+  {
+    "id": "eval-02-no-deadline",
+    "notes": "Attendees: Team standup\n\nSara: The API integration is mostly done, just need to write tests.\nSara: I'll own writing the tests for the API integration.\nJunaid: I can review the PR once it's up.\nSara: No firm date yet, just want to get to it this sprint sometime.",
+    "expected": {
+      "ownersMentioned": ["Sara"],
+      "minActionItems": 1,
+      "deadlineShouldBeNull": true
+    }
+  },
+  {
+    "id": "eval-03-vague-statement-skip",
+    "notes": "Attendees: Marketing sync\n\nFarah: We should really think about improving our social media presence at some point.\nAdeel: Yeah, agreed, it's been a while since we posted regularly.\nFarah: Let's revisit this next quarter maybe.\nAdeel: For now, I'll schedule this week's three posts, that's on me.",
+    "expected": {
+      "ownersMentioned": ["Adeel"],
+      "minActionItems": 1,
+      "maxActionItems": 2,
+      "vagueShouldNotBecomeActionItem": "improving our social media presence"
+    }
+  },
+  {
+    "id": "eval-04-unassigned-task",
+    "notes": "Attendees: Product review\n\nTaimoor: The client flagged a bug in the checkout flow.\nTaimoor: Someone needs to look into it before Friday, not sure who has bandwidth.\nNadia: I can take a first look but can't promise a fix by Friday.\nTaimoor: Okay, let's note that ownership is still unclear for the full fix.",
+    "expected": {
+      "shouldHaveOpenQuestionAboutOwnership": true,
+      "ownersMentioned": ["Nadia"]
+    }
+  },
+  {
+    "id": "eval-05-decisions-and-actions-mixed",
+    "notes": "Attendees: Leadership sync\n\nImran: We've decided to postpone the office relocation to Q2.\nImran: Rabia, can you inform the landlord about the delay by end of this week?\nRabia: Sure, I'll send that email by Friday.\nImran: Also we decided to freeze new hires until the relocation is settled.\nRabia: Do we still want to proceed with the interior design contract, or pause that too?",
+    "expected": {
+      "ownersMentioned": ["Rabia"],
+      "minDecisions": 2,
+      "minActionItems": 1,
+      "shouldHaveOpenQuestion": true
+    }
+  }
+]
