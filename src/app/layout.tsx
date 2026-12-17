@@ -1,20 +1,38 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+
+const siteUrl = "https://meeting-action-extractor-omega.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Meeting Action Extractor — Digital FTE Demo",
+  metadataBase: new URL(siteUrl),
+  title: "Meeting Action Extractor — AI Digital FTE Demo",
   description:
-    "A Digital FTE that turns raw meeting notes into structured action items, decisions, and open questions — built on a governed SKILL.md and validated with an eval set.",
+    "Turn messy meeting notes into structured action items, decisions, and open questions. Built with a governed SKILL.md, Next.js, and Groq.",
+  keywords: ["meeting action items", "AI worker", "digital FTE", "Groq", "Next.js", "meeting notes extractor"],
+  openGraph: {
+    title: "Meeting Action Extractor — AI Digital FTE Demo",
+    description: "Extract action items, decisions, and open questions from meeting notes with a governed AI worker.",
+    url: siteUrl,
+    siteName: "Meeting Action Extractor",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Meeting Action Extractor app preview" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Meeting Action Extractor — AI Digital FTE Demo",
+    description: "Turn messy meeting notes into structured action items, decisions, and open questions.",
+    images: ["/og.png"],
+  },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+/** Root layout with theme provider and SEO metadata. */
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -6,45 +6,53 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-A small, production-style **Digital FTE** demo that turns messy meeting notes into structured output: **Action Items**, **Decisions Made**, and **Open Questions** — governed by a written `SKILL.md` and checked with evals.
+A production-style **AI Digital FTE** demo that turns messy meeting notes into structured **Action Items**, **Decisions**, and **Open Questions** — governed by a written `SKILL.md`, executed by a Next.js worker, and validated with evals.
 
 **Live demo:** https://meeting-action-extractor-omega.vercel.app
 
-## Screenshots
+## What It Solves
 
-| Home | Sample Notes Loaded | Extracted Result |
+**Business problem:** Teams lose time after every meeting manually rewriting notes into owners, tasks, and deadlines — and often miss ambiguity.
+
+**Solution:** This app drafts a structured first pass in seconds. It separates action items from decisions, never invents owners/deadlines, flags unclear ownership, and keeps a human in the loop before anything is acted on.
+
+## Screenshots (Upgraded UI)
+
+| Home (Dark) | Sample Notes (Light) | Extracted Result |
 |---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Sample notes](docs/screenshots/sample-notes.png) | ![Extracted result](docs/screenshots/extracted.png) |
+| ![Home dark](docs/screenshots/home.png) | ![Sample notes light](docs/screenshots/sample-notes.png) | ![Extracted result](docs/screenshots/extracted.png) |
 
-## Problem / Solution
+## Key Features
 
-**Problem:** After meetings, someone manually rewrites raw notes into owners, tasks, and deadlines. It is repetitive, slow (often 15–20 minutes per meeting), and easy to miss ambiguity.
+- **Governed AI extraction:** `SKILL.md` defines domain judgment (owner/task/deadline rules, no guessing).
+- **Structured output:** Action Items, Decisions Made, and Open Questions rendered as separate sections.
+- **Dark/Light theme:** toggle with system-preference default + `localStorage` persistence.
+- **Smooth UX:** fade/slide reveals, hover/press micro-interactions, loading skeleton, and `prefers-reduced-motion` support.
+- **Practical export tools:** Copy JSON, Copy Markdown, Export JSON.
+- **Safety/validation:** server-side API key only, rate limiting, input length guard, safe error responses.
 
-**Solution:** This worker drafts a structured first pass in seconds. It separates action items from decisions, avoids inventing owners/deadlines, and flags unclear ownership as open questions. A human still reviews before anything is sent or acted on.
+## Architecture
 
-## Digital FTE Pattern (SKILL + Worker + Evals)
-
-This project keeps the full pattern visible:
-
-- **[`SKILL.md`](./SKILL.md)** — the domain judgment (what counts as a real action item, when to return `null` deadlines, when to flag ambiguity).
-- **Worker (`src/`)** — Next.js UI + API route that loads `SKILL.md` and calls the model (`src/lib/extract.ts`, `src/app/api/extract/route.ts`).
-- **Evals (`evals/`)** — realistic transcripts + a runner (`evals/transcripts.json`, `evals/run-evals.ts`) to catch regressions when the skill/prompt changes.
-
-## How It Works
-
-1. User pastes meeting notes (or loads the sample).
-2. Frontend calls `POST /api/extract`.
-3. API route validates input, applies rate limiting, and reads `GROQ_API_KEY` server-side.
-4. The worker sends the notes + `SKILL.md` system prompt to Groq and returns structured JSON.
-5. UI renders Action Items, Decisions, and Open Questions separately.
+```mermaid
+flowchart LR
+  U[User pastes meeting notes] --> UI[Next.js UI / Extractor]
+  UI -->|POST /api/extract| API[API Route\nvalidate + rate limit]
+  API --> SKILL[SKILL.md\nDomain judgment]
+  API --> LLM[Groq LLM]
+  SKILL --> LLM
+  LLM --> JSON[Structured JSON]
+  JSON --> UI
+  EVALS[Evals / transcripts] -. regression check .-> API
+```
 
 ## Tech Stack
 
 - **Frontend:** Next.js 15 (App Router), React 19, TypeScript
 - **AI:** Groq API (`openai/gpt-oss-120b`)
-- **Quality pattern:** Governed `SKILL.md` + eval transcripts/runner
+- **Quality pattern:** `SKILL.md` + Worker + evals
+- **CI:** GitHub Actions (lint, typecheck, build)
 
-## Local Setup
+## Quick Start
 
 ```bash
 npm install
@@ -54,21 +62,21 @@ npm run dev
 
 Open http://localhost:3000.
 
-### Environment
+## Environment Variables
 
 ```env
 GROQ_API_KEY=your-api-key
 ```
 
-`GROQ_API_KEY` is read **server-side only** (never exposed to the browser).
+`GROQ_API_KEY` is read **server-side only** and never exposed to the browser.
 
-## Evals (Manual / Regression Check)
+## Evals (Manual / Regression)
 
 ```bash
 GROQ_API_KEY=your-key npm run evals
 ```
 
-Runs the eval transcripts against the extractor and reports pass/fail checks. (Not run in CI because it requires a live API key/model call.)
+Runs transcript checks against the extractor (not run in CI because it requires a live model key).
 
 ## Verified Checks
 
@@ -78,7 +86,11 @@ npm run typecheck
 npm run build
 ```
 
-CI runs lint + typecheck + build on Node 20 (`.github/workflows/ci.yml`).
+## Security Notes
+
+- API key stays on the server (`process.env.GROQ_API_KEY`).
+- Basic in-memory rate limiting and max input length protect the endpoint.
+- Errors returned to clients are sanitized; detailed errors are logged server-side.
 
 ## License
 
