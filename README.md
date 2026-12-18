@@ -16,11 +16,16 @@ A production-style **AI Digital FTE** demo that turns messy meeting notes into s
 
 **Solution:** This app drafts a structured first pass in seconds. It separates action items from decisions, never invents owners/deadlines, flags unclear ownership, and keeps a human in the loop before anything is acted on.
 
-## Screenshots (Upgraded UI)
+## Screenshots (SmartBook flagship UI refresh)
 
-| Home (Dark) | Sample Notes (Light) | Extracted Result |
-|---|---|---|
-| ![Home dark](docs/screenshots/home.png) | ![Sample notes light](docs/screenshots/sample-notes.png) | ![Extracted result](docs/screenshots/extracted.png) |
+| Home (Dark) | Home (Light) |
+|---|---|
+| ![Home dark](docs/screenshots/home-dark.png) | ![Home light](docs/screenshots/home-light.png) |
+
+| Extracted Output | Mobile (Dark) |
+|---|---|
+| ![Extracted output](docs/screenshots/extracted.png) | ![Mobile dark](docs/screenshots/mobile-dark.png) |
+
 
 ## Key Features
 

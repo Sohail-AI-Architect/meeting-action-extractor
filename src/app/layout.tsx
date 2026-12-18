@@ -1,7 +1,9 @@
 ﻿import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const siteUrl = "https://meeting-action-extractor-omega.vercel.app";
 
 export const metadata: Metadata = {
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body className={inter.variable}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

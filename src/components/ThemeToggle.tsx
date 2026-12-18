@@ -4,7 +4,8 @@ import { useTheme } from "./ThemeProvider";
 /** Accessible theme toggle button. */
 export function ThemeToggle() {
   const { theme, toggleTheme, mounted } = useTheme();
-  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  const isLight = mounted && theme === "light";
+  const label = isLight ? "Switch to dark mode" : "Switch to light mode";
   return (
     <button
       type="button"
@@ -14,8 +15,8 @@ export function ThemeToggle() {
       aria-pressed={theme === "dark"}
       title={label}
     >
-      <span aria-hidden="true">{mounted && theme === "light" ? "☀️" : "🌙"}</span>
-      <span className="theme-toggle-text">{mounted && theme === "light" ? "Light" : "Dark"}</span>
+      <span aria-hidden="true">{isLight ? "☾" : "☀"}</span>
+      <span className="theme-toggle-text">{isLight ? "Dark" : "Light"}</span>
     </button>
   );
 }
