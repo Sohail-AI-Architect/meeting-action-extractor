@@ -1,4 +1,4 @@
-﻿# Meeting Action Extractor — Digital FTE Demo
+# Meeting Action Extractor — Digital FTE Demo
 
 [![CI](https://github.com/Sohail-AI-Architect/meeting-action-extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/meeting-action-extractor/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://meeting-action-extractor-omega.vercel.app)
@@ -9,6 +9,12 @@
 A production-style **AI Digital FTE** demo that turns messy meeting notes into structured **Action Items**, **Decisions**, and **Open Questions** — governed by a written `SKILL.md`, executed by a Next.js worker, and validated with evals.
 
 **Live demo:** https://meeting-action-extractor-omega.vercel.app
+
+## Try the demo
+
+Try a short fictional meeting with one named owner and a deadline. Check whether the output preserves the deadline and distinguishes a proposal from a decision.
+
+[Open the demo](https://meeting-action-extractor-omega.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/meeting-action-extractor/actions)
 
 ## What It Solves
 
@@ -57,6 +63,17 @@ flowchart LR
 - **Quality pattern:** `SKILL.md` + Worker + evals
 - **CI:** GitHub Actions (lint, typecheck, build)
 
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `GROQ_API_KEY` | |
+
+</details>
+
 ## Quick Start
 
 ```bash
@@ -70,7 +87,7 @@ Open http://localhost:3000.
 ## Environment Variables
 
 ```env
-GROQ_API_KEY=your-api-key
+GROQ_API_KEY=
 ```
 
 `GROQ_API_KEY` is read **server-side only** and never exposed to the browser.
